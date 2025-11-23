@@ -1,0 +1,118 @@
+body {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(180deg, #0d1b2a, #1b263b, #000000);
+  color: white;
+  transition: background 1s ease, color 0.5s;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Light mode background (sunrise/day) */
+.light {
+  background: linear-gradient(180deg, #87ceeb, #f9d71c, #ffffff);
+  color: #222;
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  top: calc(100vh * var(--y));
+  left: calc(100vw * var(--x));
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+  opacity: 0.8;
+}
+
+.stars:nth-child(1) { --x: 0.2; --y: 0.1; }
+.stars:nth-child(2) { --x: 0.7; --y: 0.3; }
+.stars:nth-child(3) { --x: 0.5; --y: 0.6; }
+.stars:nth-child(4) { --x: 0.8; --y: 0.2; }
+.stars:nth-child(5) { --x: 0.3; --y: 0.7; }
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1.2); }
+}
+
+/* Hide stars in light mode */
+.light .stars {
+  display: none;
+}
+
+/* Toggle design */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 80px;
+  height: 40px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #222;
+  transition: 0.5s;
+  border-radius: 50px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "🌙";
+  font-size: 22px;
+  height: 30px; width: 30px;
+  left: 5px; bottom: 5px;
+  background-color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  transition: 0.5s;
+}
+
+input:checked + .slider {
+  background-color: #f9d71c;
+}
+
+input:checked + .slider:before {
+  content: "🌞";
+  transform: translateX(40px);
+}
+
+/* Hidden letter */
+#letter {
+  display: none;
+  max-width: 600px;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.5;
+  transition: opacity 1s ease;
+}
+
+/* Show letter */
+#letter.show {
+  display: block;
+  opacity: 1;
+}
